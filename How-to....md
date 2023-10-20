@@ -2,7 +2,7 @@ Contains all how-to pages for handling Elementaris Service
 
 # How to optain API Key to access Elementaris Service API
 
-## Generatee your GPG public key and send it to the Elementaris Support Team
+## Generate your GPG public key and send it to the Elementaris Support Team
 
 ### 1. Install GPG:
 
