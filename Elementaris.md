@@ -23,7 +23,7 @@ The upload endpoint enables the vendor to deeliver an SBOM (incl. VEX) for a rel
 ## getStatus
 The third api endpoint delivers the status report of an analyzed SBOM. The endpoint can be used for both, upload and analyze, endpoints to get the detailed report about the delivered SBOM incl. VEX. It contains also an essentx trust level score to outline the overall quality of the delivered artifact.
 
-#Process
+# Process
 ## Onboarding
 
 ## Usage
