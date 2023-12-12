@@ -13,10 +13,12 @@ The goal of the service is to ensure following points:
 Remark: The most important point is the SBOM incl. VEX from the vendor. The service is only modifying it in defined circumstances (e.g. additional vulnerabilities, usage of out-dated components), in general the vendors outlined state is relevant (e.g. if the vendor outlines a component is NOT AFFECTED then the corresponding component is treated as such.
 
 # Functionality
-In perspective of a vendor (delivers the SBOM incl. VEX) the service provides 3 main functions.
+In perspective of a vendor (delivers the SBOM incl. VEX) the service provides 3 main api endpoints.
 ## analyze
-tbd
+The anaylze (/sbom/analyze) endpoint gives the vendor the possibility to check its SBOM incl. VEX already during develeopment/build process. The analyzed SBOMs are stored for max. 24 hours and then deleted. The artifacts won't get stored (notarized) within the customers Trustcenter instance. The endpoint should help the vendor to get feedback about the SBOM quality as early as possible without generating a lot of not needed artifacts. The analyze process itself is the same as within the upload endpoint. Therefore the result should not differ between them (assumed as the endpoints would be used in sequence in the same timeframe).
+
 ## upload
-tbd
+The upload endpoint enables the vendor to deeliver an SBOM (incl. VEX) for a release candidate. The endpoint has to be used as soon as a software artifact will be delivered to the customer. In difference to the analyze endpoint the SBOM is not only checked but also stored/notarized within the cuctomers Trustcenter instance. From this point forward the customer can view the delivered SBOM within the Trustcenter UI and check if the current state is accaptable or not.
+
 ## getStatus
-tbd
+The third api endpoint delivers the status report of an analyzed SBOM. The endpoint can be used for both, upload and analyze, endpoints to get the detailed report about the delivered SBOM incl. VEX. It contains also an essentx trust level score to outline the overall quality of the delivered artifact.
