@@ -12,6 +12,8 @@ The goal of the service is to ensure following points:
 
 Remark: The most important point is the SBOM incl. VEX from the vendor. The service is only modifying it in defined circumstances (e.g. additional vulnerabilities, usage of out-dated components), in general the vendors outlined state is relevant (e.g. if the vendor outlines a component is NOT AFFECTED then the corresponding component is treated as such.
 
+***
+
 # Functionality
 In perspective of a vendor (delivers the SBOM incl. VEX) the service provides 3 main api endpoints.
 ## analyze
@@ -22,6 +24,8 @@ The upload endpoint enables the vendor to deeliver an SBOM (incl. VEX) for a rel
 
 ## getStatus
 The third api endpoint delivers the status report of an analyzed SBOM. The endpoint can be used for both, upload and analyze, endpoints to get the detailed report about the delivered SBOM incl. VEX. It contains also an essentx trust level score to outline the overall quality of the delivered artifact.
+
+***
 
 # Process
 ## Onboarding
