@@ -29,6 +29,8 @@ The third api endpoint delivers the status report of an analyzed SBOM. The endpo
 
 # Process
 ## Onboarding
+The vendor does need an api key to use the api endpoints. To get such a key the vendor must be first onboarded via the customer. As soon as the onboarding has been completed (contractual wise) the vendor can get its api key according to the following documentation:
+[How To](https://github.com/essentxag/elementaris-docu/wiki/How-to...)
 
 ## Usage
 
