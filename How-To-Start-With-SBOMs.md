@@ -3,11 +3,15 @@ First some information about the guidelines, standards and formats.
 
 ## Standards
 
-From our perspective there are 2 main standards. One is CylconeDx which is fully supported by our Service Elementaris, and the other one is SPDX, which will be supported soon. There are more standards and formats but we do not see a wide distribution of them in the wild. Bare in mind that this is reflecting our opinion and not a common definition.
+From our perspective there are 2 main standards. One is CylconeDx which is fully supported by our Service Elementaris, and the other one is SPDX, which will be supported soon. There are more standards and formats but we do not see a wide distribution of them in the wild. Bare in mind that this is reflecting our opinion and not a common understanding about SBOM standards.
 
 ### CycloneDX
 
+Reference: [https://cyclonedx.org/](https://cyclonedx.org/)
+
 ### SPDX
+
+Reference: [https://spdx.dev/](https://spdx.dev/)
 
 ### Others
 
