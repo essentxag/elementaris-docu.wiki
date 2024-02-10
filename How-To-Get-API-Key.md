@@ -1,4 +1,4 @@
-Contains all how-to pages for handling Elementaris Service
+Contains the guidance to get an API key for the Elementaris Service. Please be aware that you first need to be onboarded by your customer before getting an API key.
 
 # How to optain API Key to access Elementaris Service API
 
