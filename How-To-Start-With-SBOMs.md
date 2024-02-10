@@ -20,3 +20,8 @@ Reference: [https://spdx.dev/](https://spdx.dev/)
 ### Tooling Option B - syft/grype/bogrod
 ### Tooling option C - Various alternatives
 
+
+## Validate your SBOM
+tbd...
+
+**IMPORTANT** This is a public endpoint and all uploaded SBOMs can be seen by everyone!
