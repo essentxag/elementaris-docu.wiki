@@ -54,7 +54,7 @@ It contains also an essentx trust level score to outline the overall quality of 
 The vendor does need an api key to use the api endpoints.
 To get such a key the vendor must be first onboarded via the customer.
 As soon as the onboarding has been completed (contractual wise) the vendor can get its api key according to the following documentation:
-[How To](https://github.com/essentxag/elementaris-docu/wiki/How-to...)
+[How To Get API Key](https://github.com/essentxag/elementaris-docu/wiki/How-To-Get-API-Key)
 
 ## Usage
 
