@@ -7,10 +7,12 @@ From our perspective there are 2 main standards. One is CylconeDx which is fully
 
 ### CycloneDX
 Preferred - 
+
 Reference: [https://cyclonedx.org/](https://cyclonedx.org/)
 
 ### SPDX
 Not yet supported by the Elementaris Service
+
 Reference: [https://spdx.dev/](https://spdx.dev/)
 
 ### Others
