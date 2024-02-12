@@ -1,4 +1,4 @@
-If you are new to the SBOM topic the following page can give a some guidance on how to start generating a SBOM inlucing VEX. 
+If you are new to the SBOM topic the following page can give some guidance on how to start generating a SBOM inlucing VEX. 
 First some information about the guidelines, standards and formats. From ourr point of view CISA has a good overview about SBOMs, which canbe found here: [CISA - SBOM](https://www.cisa.gov/sbom)
 
 ## Standards
@@ -45,7 +45,7 @@ With the mentioned 3 tools you can create an sbom, find vulnerabilities and anal
 * First you need to execute syft `syft jupyter/base-notebook:ubuntu-20.04 --file releasenotes/sbom/jupyter-base-notebook.syft.json --output json`
 * Secondly you need to search for vulnerabilities with grype: `grype sbom:releasenotes/sbom/jupyter-base-notebook.syft.json --file releasenotes/sbom/jupyter-base-notebook.cdx.json --output embedded-cyclonedx-vex-json`
 * Third you need to analyze all found vulnerabilities with bogrod: `bogrod --work -S releasenotes/sbom/jupyter-base-notebook.cdx.json --vex-file releasenotes/sbom/vex.yaml --update-vex --merge-vex`
-Remark: Please check the github page of the project for more details. This description yould only gives you some kind of a jumpstart.
+Remark: Please check the github page of the project for more details. This description only gives you some kind of a jumpstart.
 
 
 ### Tooling option C - Various alternatives
@@ -60,4 +60,4 @@ References:
 
 ## Validate your SBOM
 **IMPORTANT** This is a public endpoint and all uploaded SBOMs can be seen by everyone!
-You can upload your test SBOM to [https://sbom.sh/](https://sbom.sh/) and validate your format and structure. This is a public endpoint and must not be used for "private or secific" SBOMs due to the fact the results are accessable for everyone. Only use it to get used to the SBOM structure itself.
+You can upload your test SBOM to [https://sbom.sh/](https://sbom.sh/) and validate your format and structure. This is a public endpoint and must not be used for "private or specific" SBOMs due to the fact the results are accessable for everyone. Only use it to get used to the SBOM structure itself.
