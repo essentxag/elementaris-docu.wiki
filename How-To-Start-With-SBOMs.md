@@ -18,6 +18,8 @@ Reference: [https://spdx.dev/](https://spdx.dev/)
 ### Others
 There are other standards but as mentioned before, they do not have a wide distribution and therefore we do not cover them.
 
+***
+
 ## Creating your first SBOM including VEX in the CycloneDX format.
 There are various tools available to create an SBOM based on a container image or filesystem. Find below some options, which reflects again an opiniated view from us.
 
@@ -34,14 +36,25 @@ Reference: [trivy](https://aquasecurity.github.io/trivy/v0.49/)
      "response": []
   }`
 
+
 ### Tooling Option B - syft/grype/bogrod
 Reference: [syft grype bogrod](https://github.com/productaize/bogrod)
+With the mentioned 3 tools you can create an sbom, find vulnerabilities and analyze them one by one interactively.
+* First you need to execute syft `syft jupyter/base-notebook:ubuntu-20.04 --file releasenotes/sbom/jupyter-base-notebook.syft.json --output json`
+* Secondly you need to search for vulnerabilities with grype: `grype sbom:releasenotes/sbom/jupyter-base-notebook.syft.json --file releasenotes/sbom/jupyter-base-notebook.cdx.json --output embedded-cyclonedx-vex-json`
+* Third you need to analyze all found vulnerabilities with bogrod: `bogrod --work -S releasenotes/sbom/jupyter-base-notebook.cdx.json --vex-file releasenotes/sbom/vex.yaml --update-vex --merge-vex`
+Remark: Please check the github page of the project for more details. This description yould only gives you some kind of a jumpstart.
 
 
 ### Tooling option C - Various alternatives
+There are several alternatives which may fit your requirements better then the once outlined here. Please check the following sites for further information.
+
 References: 
 * [CycloneDX - Tool Center](https://cyclonedx.org/tool-center/)
 * [SPDX Tools](https://spdx.dev/use/tools/)
+
+
+***
 
 ## Validate your SBOM
 **IMPORTANT** This is a public endpoint and all uploaded SBOMs can be seen by everyone!
