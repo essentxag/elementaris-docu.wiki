@@ -28,11 +28,11 @@ Reference: [trivy](https://aquasecurity.github.io/trivy/v0.49/)
 `trivy image --scanners vuln --format cyclonedx --output sbom.json ubuntu:latest`
 * at the time this documentation was created trivy does not support to create vex information within the sbom, so you need to add it manually, check following link: [trivy vs. vex](https://aquasecurity.github.io/trivy/v0.49/docs/supply-chain/vex/)
 * you have to add a vex entry for each vulnerability found like the following example:
-`            "analysis": {
-                "state": "in_triage",
-                "detail": "",
-                "response": []
-            }`
+`"analysis": {
+     "state": "in_triage",
+     "detail": "",
+     "response": []
+  }`
 
 ### Tooling Option B - syft/grype/bogrod
 ### Tooling option C - Various alternatives
