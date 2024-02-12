@@ -19,7 +19,21 @@ Reference: [https://spdx.dev/](https://spdx.dev/)
 There are other standards but as mentioned before, they do not have a wide distribution and therefore we do not cover them.
 
 ## Creating your first SBOM including VEX in the CycloneDX format.
+There are various tools available to create an SBOM based on a container image or filesystem. Find below some options, which reflects again an opiniated view from us.
+
 ### Tooling Option A - trivy
+Reference: [trivy](https://aquasecurity.github.io/trivy/v0.49/)
+* First you need to install the trivy cli according to the documentation. 
+* Afterwards you can create an SBOM from a container image like the following example for an ubuntu image including vulnerabilities:
+`trivy image --scanners vuln --format cyclonedx --output sbom.json ubuntu:latest`
+* at the time this documentation was created trivy does not support to create vex information within the sbom, so you need to add it manually, check following link: [trivy vs. vex](https://aquasecurity.github.io/trivy/v0.49/docs/supply-chain/vex/)
+* you have to add a vex entry for each vulnerability found like the following example:
+`            "analysis": {
+                "state": "in_triage",
+                "detail": "",
+                "response": []
+            }`
+
 ### Tooling Option B - syft/grype/bogrod
 ### Tooling option C - Various alternatives
 
