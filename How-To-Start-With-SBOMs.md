@@ -35,8 +35,13 @@ Reference: [trivy](https://aquasecurity.github.io/trivy/v0.49/)
   }`
 
 ### Tooling Option B - syft/grype/bogrod
-### Tooling option C - Various alternatives
+Reference: [syft grype bogrod](https://github.com/productaize/bogrod)
 
+
+### Tooling option C - Various alternatives
+References: 
+* [CycloneDX - Tool Center](https://cyclonedx.org/tool-center/)
+* [SPDX Tools](https://spdx.dev/use/tools/)
 
 ## Validate your SBOM
 **IMPORTANT** This is a public endpoint and all uploaded SBOMs can be seen by everyone!
