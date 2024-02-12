@@ -6,14 +6,16 @@ First some information about the guidelines, standards and formats. From ourr po
 From our perspective there are 2 main standards. One is CylconeDx which is fully supported by our Service Elementaris, and the other one is SPDX, which will be supported soon. There are more standards and formats but we do not see a wide distribution of them in the wild. Bare in mind that this is reflecting our opinion.
 
 ### CycloneDX
-Preferred - 
-
 Reference: [https://cyclonedx.org/](https://cyclonedx.org/)
+OWASP backed standard for SBOMs and more. Can cover a broad range of SW supply chain topics and is actively developed by the community.
+Remark: Preferred standard of the Elementaris service.
+
 
 ### SPDX
-Not yet supported by the Elementaris Service
-
 Reference: [https://spdx.dev/](https://spdx.dev/)
+Is a Linx Foundation® project ([LF Projects](https://www.linuxfoundation.org/projects)) and is also actively developed to cover the SW supply chain requirements.
+Remark: Not yet supported by the Elementaris Service
+
 
 ### Others
 There are other standards but as mentioned before, they do not have a wide distribution and therefore we do not cover them.
