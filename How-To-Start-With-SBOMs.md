@@ -26,4 +26,4 @@ There are other standards but as mentioned before, they do not have a wide distr
 
 ## Validate your SBOM
 **IMPORTANT** This is a public endpoint and all uploaded SBOMs can be seen by everyone!
-You can upload your test SBOM to [https://sbom.sh/](https://sbom.sh/) and validate your format and structure. This is a publicendpoint and must not be used for "private or secific" SBOMs due to the fact the results are accessable for everyone. Only use it to get used to the SBOM structure itself.
+You can upload your test SBOM to [https://sbom.sh/](https://sbom.sh/) and validate your format and structure. This is a public endpoint and must not be used for "private or secific" SBOMs due to the fact the results are accessable for everyone. Only use it to get used to the SBOM structure itself.
