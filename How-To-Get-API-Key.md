@@ -12,7 +12,7 @@ If you haven't already, you'll need to install GPG on your system. You can downl
 ### 2. Generate a PGP Key Pair:
 Open a command prompt or terminal and use the gpg command to generate a PGP key pair. You can use the following command in a bash shell: 
 
-gpg --gen-key
+gpg --full-generate-key
 
 This command will initiate the key generation process.
 
@@ -60,4 +60,4 @@ Check your e-mail mailbox for the encrypted API Key and save the file in your sy
 
 gpg --decrypt encrypted_key.gpg
 
-This will produce the original API Key which you can use now in the commication to the API. Keep the API Key always protected.
+This will produce the original API Key which you can use now in the communication to the API. Keep the API Key always protected.
