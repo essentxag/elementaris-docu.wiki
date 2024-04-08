@@ -1,8 +1,8 @@
-Welcome to the elementaris wiki!
+Welcome to the Essentx Elementaris wiki!
 
-The space is devided into 3 sections.
+The space is devided into 2 sections.
 First contains the general info about the service itself and it's goal.
-Second section contains all "How-To" descriptions and the third one holds the openapi specification.
+Second section contains all "How-To" descriptions.
 
 # General
 
@@ -14,8 +14,8 @@ The goal of the service is to ensure following points:
 - essentx trust level for each sbom (our point of view for the whole component)
 
 Remark: The most important point is the SBOM incl. VEX from the vendor.
-The service is only modifying it in defined circumstances (e.g. additional vulnerabilities, usage of out-dated components),
-in general the vendors outlined state is relevant (e.g. if the vendor outlines a component is NOT AFFECTED then the corresponding component is treated as such.
+The service does not modify the delivered SBOM, it will however add additional information in defined circumstances (e.g. additional vulnerabilities, usage of out-dated components).
+In general the vendors outlined state is relevant (e.g. if the vendor outlines a component is NOT AFFECTED then the corresponding component is treated as such).
 
 ---
 
@@ -44,6 +44,27 @@ From this point forward the customer can view the delivered SBOM within the Trus
 The third api endpoint (/sbom/reports/{id}) delivers the status report of an analyzed SBOM.
 The endpoint can be used for both, upload and temporary-report, endpoints to get the detailed report about the delivered SBOM incl. VEX.
 It contains also an essentx trust level score to outline the overall quality of the delivered artifact.
+The optional parameter projectPath should be used after the SBOM was uploaded. With the projectPath parameter you will be able to get the report even after the 24 hours time period.
+
+## trustlevels
+
+This endpoint is for customer internal development teams to be able to get the trustlevels of our Elementaris service and the customers security team.
+The endpoint is only enabled for customer internal development teams as of now.
+
+---
+
+# SBOM requirements
+
+## Format
+
+We currently support only CycloneDX.
+
+## Required information
+
+- metadata.supplier.contact[].name
+- metadata.supplier.contact[].email
+- metadata.component.name
+- metadata.component.version
 
 ---
 
