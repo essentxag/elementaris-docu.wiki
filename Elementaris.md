@@ -61,10 +61,54 @@ We currently support only CycloneDX.
 
 ## Required information
 
+Following parameter are required by us (mandatory).
+
 - metadata.supplier.contact[].name
 - metadata.supplier.contact[].email
 - metadata.component.name
 - metadata.component.version
+
+The supplier contact information is needed to send an email notification when we scanned the SBOM and found new vulnerabilities for example.
+
+The metadata component name and version are needed to identify the application/container.
+In case the component is a container, the name must be either the base name or the full path of the image *without* the repository and image tag.
+The version of the component must be the image tag.
+
+Both of these examples are valid (only the relevant metadata fields are shown here):
+
+```
+{
+  "metadata": {
+    "component": {
+      "name": "myImageName",
+      "version": "v1.0.0"
+    }
+  }
+}
+```
+
+```
+{
+  "metadata": {
+    "component": {
+      "name": "imagePath/path/myImageName",
+      "version": "5-rc1"
+    }
+  }
+}
+```
+
+---
+
+# Authorization
+
+You received an API key from us.
+You have to use that API key with every API request by providing the key in the header.
+
+There are two ways to authorize yourself at the moment. One of the two is DEPRECATED and will be removed at some point in the future.
+
+- Authorization (DEPRECATED)
+- X-API-Key
 
 ---
 
