@@ -71,12 +71,12 @@ Following parameter are required by us (mandatory).
 The supplier contact information is needed to send an email notification when we scanned the SBOM and found new vulnerabilities for example.
 
 The metadata component name and version are needed to identify the application/container.
-In case the component is a container, the name must be either the base name or the full path of the image *without* the repository and image tag.
+In case the component is a container, the name must be either the base name or the full path of the image _without_ the repository and image tag.
 The version of the component must be the image tag.
 
 Both of these examples are valid (only the relevant metadata fields are shown here):
 
-```
+```json
 {
   "metadata": {
     "component": {
@@ -87,7 +87,7 @@ Both of these examples are valid (only the relevant metadata fields are shown he
 }
 ```
 
-```
+```json
 {
   "metadata": {
     "component": {
@@ -96,6 +96,23 @@ Both of these examples are valid (only the relevant metadata fields are shown he
     }
   }
 }
+```
+
+---
+
+# Cluster application requirements
+
+## Kubernetes pods
+
+The pods on the Kubernetes cluster **must** be annotated with following information: `elementaris.essentx.com/path`
+
+If you uploaded the SBOM for containers in a specific pod to `root-path/application/frontend` projectPath,
+then you need to annotate your pod:
+
+```yaml
+metadata:
+  annotations:
+    elementaris.essentx.com/path: root-path/application/frontend
 ```
 
 ---
@@ -123,8 +140,122 @@ As soon as the onboarding has been completed (contractual wise) the vendor can g
 
 ## Usage
 
-## Update delivered artifact
+### Get a temporary report
 
-## Offboarding
+To receive a temporary report that will not save the SBOM
+and is only visible to you, call the `sbom/temporary-report` endpoint.
 
-## Support
+The report will be available to download for 24 hours, after that it will be deleted.
+
+Request:
+
+```bash
+curl -X POST 'https://<host>/api/v1/sbom/temporary-report' \
+  --header 'Content-Type: application/json' \
+  --header 'X-API-Key: <your-api-key>' \
+  --data '@path/to/file'
+```
+
+Response:
+
+```json
+{ "sbomID": "12357899-abcd-1234-aaaa-acacacacacac" }
+```
+
+Use the `sbomID` from the response to receive your report:
+
+Request:
+
+```bash
+curl -X GET 'https://<host>/api/v1/sbom/reports/12357899-abcd-1234-aaaa-acacacacacac' \
+  --header 'X-API-Key: <your-api-key>'
+```
+
+Response:
+
+```json
+{
+  "id": "12357899-abcd-1234-aaaa-acacacacacac",
+  "report": {
+    "trustLevelScore": 10,
+    "vulnerabilities": []
+  },
+  "sbomID": "12357899-abcd-1234-aaaa-acacacacacac",
+  "status": "TemporaryReportGenerated"
+}
+```
+
+### Upload a SBOM
+
+To upload a SBOM and make it visible to your customer you will call the `sbom` endpoint.
+This will save the SBOM in the project-path you specify.
+
+During the onboarding you received the root path of your project-path from us.
+You can define the sub paths yourself. Although the second level is normally the application name.
+
+Request:
+
+```bash
+curl -X POST 'https://<host>/api/v1/sbom?projectPath=your-root%2Fyour-application' \
+  --header 'Content-Type: application/json' \
+  --header 'X-API-Key: <your-api-key>' \
+  --data '@path/to/file'
+```
+
+Response:
+
+```json
+{
+  "projectPath": "your-root/your-application",
+  "sbomID": "1aa2bbb3cccccccc"
+}
+```
+
+Now you will use the `projectPath` and `sbomID` to get the report:
+
+Request:
+
+```bash
+curl -X GET 'https://<host>/api/v1/sbom/reports/1aa2bbb3cccccccc?projectPath=your-root%2Fyour-application' \
+  --header 'X-API-Key: <your-api-key>'
+```
+
+Response:
+
+```json
+{
+  "id": "1aa2bbb3cccccccc",
+  "report": {
+    "trustLevelScore": 10,
+    "vulnerabilities": []
+  },
+  "sbomID": "1aa2bbb3cccccccc",
+  "status": "FinalReportGenerated"
+}
+```
+
+### Download SBOM
+
+It is possible that we find vulnerabilities that you did not report or that were found at a later date.
+You can get the newest SBOM with updated vulnerabilities for you to analyze like this.
+
+After updating the VEX information you can reupload the SBOM.
+As long as you did not change any other information than the VEX, the existing SBOM will be updated.
+
+Request:
+
+```bash
+curl -X GET 'https://<host>/api/v1/sbom?sbomID=1aa2bbb3cccccccc&projectPath=your-root%2Fyour-application' \
+  --header 'X-API-Key: <your-api-key>' \
+```
+
+Response:
+
+```json
+{
+    "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+    "bomFormat": "CycloneDX",
+    "specVersion": "1.6",
+    ...
+}
+```
